@@ -51,7 +51,7 @@ _ManageClient -_ It authenticates the user by checking username and password. It
 
 _ListenForMessages -_ This goroutine listens for messages sent by a given client on the corresponding socket connection between that client and the server. Since TCP only guarantees reliability we will be appending some special characters to the message and then wait till they have been received to ensure that we got the entire message. Our server provides the following functions.
 
-_Private Messaging (pm) _ - Sends a message from 1 sender to 1 receiver only.
+_Private Messaging (pm) -_ Sends a message from 1 sender to 1 receiver only.
 
 _Broadcast Message (broad)_ - Sends a message from the sender to all other clients connected to the server. Using the map it will send the message to everyone except the person whose username matches with the sender’s name.(i.e the sender itself)
 
