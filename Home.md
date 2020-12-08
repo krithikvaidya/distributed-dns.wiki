@@ -1,6 +1,7 @@
-# Implementation of a working terminal-based client-server chat application
+# IEEE Distributed DNS Blog 1: Learning Phase
+## Implementation of a working terminal-based client-server chat application
 
-## Prerequisite Learning
+### Prerequisite Learning
 
 The prerequisite learning required to implement this chat app required the preliminary learning and basic understanding of concepts in Operating Systems (OS) & Networks, along with learning and familiarizing ourselves with Golang.
 
@@ -10,7 +11,7 @@ In Networks, we acquired knowledge related to the TCP and IP protocols and under
 
 As for Go, after finishing the ‘Tour of Go’ which helped us become comfortable with the language, we learned about more of the features of the language which helped us implement the application efficiently.
 
-## Implementation in Go
+### Implementation in Go
 
 Since this is a client-server chat application, we decided to implement communication between the client and server using raw sockets. For this, we used the ‘net’ package in Golang which had all of the required methods to implement this efficiently using TCP sockets.
 
@@ -25,7 +26,7 @@ We’ve also used the ‘context’ package in Golang, which alerts the goroutin
 As we are accessing the same data (critical section of the code) over multiple goroutines, we have also used the mutex (mutual exclusion) concept of concurrency as a locking mechanism to ensure only one goroutine can access the data at a given time. ‘Sync’ package contains the Mutex, which in turn contains the Lock and Unlock methods. (More on this has been explained in the server section).
 
 
-## Execution Flow
+### Execution Flow
 
 It consists of the main program which amalgamates the client and server. Initially the main has to be run and put in server mode. Then we can run the main program in client mode (by starting the program on multiple terminals on the local system/other systems on the network), and proceed to communicate with other clients connected to the server.
 
@@ -35,7 +36,7 @@ The main program imports the server and client functions. In Server mode, it req
 
 In Client mode, it requests the user to enter their name and server password and the server address/port to connect to. On entering this, all this is set up and runs the client function. 
 
-## Server Functions
+### Server Functions
 
 When we run the program by passing ‘-s’ as the command line argument we enter the server part of the program. An instance of the new server is created with the basic details such as server password and port number. Then the server run function is called.
 
@@ -59,7 +60,7 @@ _Quit_ - Deletes the client connection from the map and then closes the connecti
 
 For all the above functions to maintain synchronization we use a RWmutex which is a multiple readers / single writer mutual exclusion lock that helps to solve the readers writers problem. Whenever we insert a new client in the map or search for a client in the map we need to use this mutex. At a time we can allow multiple clients to read from the map but no client should write during this time. This can be done by using RLock() and RUnlock(). If we want to use the other way which is when a client is writing into the map nobody else should read or write then it can be done by using Lock() and Unlock().
 
-## Client Functions
+### Client Functions
 
 When we run the program by passing ‘-c’ as the command line argument we enter the client part of the program. An instance of the new client is created with the basic details such as username, password and port number. Then the client run function is called.
 
@@ -74,7 +75,7 @@ _HandleClient -_  Called by Run(). It spawns a goroutine getClientMessage that l
 
 _HandleServer -_  Called by Run(). It spawns a goroutine getServerMessage that reads messages sent by the server. TCP only guarantees reliability (i.e., whatever is sent is eventually received in the correct order). But it does not ensure that the entire message sent by the sender is received in one go by the receiver - i.e., it may deliver the message part-by-part. To ensure that the entire message has been received, the receiver waits till certain special characters that we append to the message at the sender side to mark the end of the message have been received, and then sends the message in a channel back to the HandleServer function which then prints the message.
 
-## Docker
+### Docker
 
 Docker is a software platform for building applications based on containers — small and lightweight execution environments that make shared use of the operating system kernel but otherwise run in isolation from one another. The need for this is so that applications on the same host or cluster are isolated from one another so they don’t unduly interfere with each other’s operation or maintenance. This is difficult due to the fact that different applications might need different versions of a package and libraries. One way to solve this is virtual machines but they have their own OS and are bulky. Containers on the other hand isolate applications execution environments from one another, but share the underlying OS kernel. They are much lighter and use far less resources. Containers provide a highly efficient and highly granular mechanism for combining software components into the kinds of application and service stacks needed in a modern enterprise, and for keeping those software components updated and maintained.
 
