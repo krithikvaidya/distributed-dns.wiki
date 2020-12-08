@@ -1,4 +1,4 @@
-# IEEE Distributed DNS Blog 1: Learning Phase
+# _IEEE Distributed DNS_ <br> Blog 1: Learning Phase
 ## Implementation of a working terminal-based client-server chat application
 
 ### Prerequisite Learning
