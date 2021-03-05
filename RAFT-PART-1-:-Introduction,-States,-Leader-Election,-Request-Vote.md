@@ -1,4 +1,4 @@
-**RAFT CONSENSUS ALGORITHM**
+![](file:///C:/Users/Adithya%20Rajesh/Pictures/raft_states.JPG)**RAFT CONSENSUS ALGORITHM**
 
 Raft is a consensus algorithm used in distributed systems to get multiple replicas to agree on some value and hence maintain the same state. As proven by CAP Theorem it is impossible for a distributed system to provide more than 2 of these guarantees : Consistency, Availability and Partition Tolerance. Raft helps to achieve strong consistency and it can function as long as the majority of the nodes are live (i.e. it can support failure of a minority of nodes). However a distributed system using raft compromises on availability because raft will increase latency of operations as it has to coordinate with other nodes and also some other reasons which will be described later.
 
@@ -10,8 +10,12 @@ Log replication: The leader needs to keep the logs of all servers in sync with i
 Safety: If one of the servers has committed a log entry at a particular index, no other server can apply a different log entry for that index. 
 
 **States in Raft:**
-Each node in the cluster exists in one of the following states : Leader, Candidate, Follower (or Dead).
-[Image of how nodes can change states]
+Each node in the cluster exists in one of the following states : Leader, Candidate, Follower (or Dead). There are 5 possible state transistions.
+1) Follower to Candidate : When Election timer runs out and follower starts election
+2) Candidate to Leader : When Candidate gets majority votes
+3) Candidate to Follower : When Candidate gets discover current leader or a higher term
+4) Candidate to Candidate : When timer runs out and candidate has no result in election neither majority to become leader nor received response from a higher term or current leader.
+5) Leader to Follower : When Leader discover another leader with higher (more latest) term
 
 As stated above all nodes elect one leader during an election. Note that only 1 node can become the leader since it requires a majority of the votes. The rest of the nodes are followers. Raft measures time using intervals called terms. Each term begins with an election and will exist till the next election. 
 
